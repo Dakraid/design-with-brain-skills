@@ -24,6 +24,14 @@ for d in "$skills"/*/; do
   (( ${#desc} > 0 && ${#desc} <= 1024 )) || fail "$d: description missing or > 1024 chars (${#desc})"
   [[ $lic == MIT ]] || fail "$d: license must be MIT (got: $lic)"
   (( lines <= 500 )) || fail "$d: SKILL.md exceeds 500 lines ($lines)"
+  # Guard against unquoted YAML mapping colons in description and verify with PyYAML if available
+  if [[ $desc != \"*\" && $desc != \'*\' && $desc == *": "* ]]; then
+    fail "$d: unquoted ': ' in description breaks strict YAML parsers"
+  fi
+  if command -v python3 >/dev/null 2>&1 && python3 -c "import yaml" 2>/dev/null; then
+    python3 -c "import sys, yaml; fm = open(sys.argv[1]).read().split('---', 2)[1]; d = yaml.safe_load(fm); assert d['name'] == sys.argv[2] and isinstance(d['description'], str)" "$skill_file" "$name" \
+      || fail "$d: YAML frontmatter failed strict PyYAML parse"
+  fi
 
   # Verify relative markdown links inside SKILL.md resolve to existing files
   while IFS= read -r rel; do

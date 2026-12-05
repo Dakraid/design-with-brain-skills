@@ -1,6 +1,6 @@
 ---
 name: design-with-brain
-description: Principled UI, UX, and frontend design suite evolving Impeccable and Vercel's frontend-design around three pillars: interaction and workflow shape, psychological and communicative aesthetics, and system/data-shape architecture. Use when designing, shaping, building, redesigning, refining, or systematizing any web, desktop, or native iOS/Android interface. Combines visual exploration (Design Studio MCP + AI image generation), anti-slop craft, thorough browser verification, and Apple-style dimensional drawing blueprints.
+description: Principled UI, UX, and frontend design suite evolving Impeccable and Vercel's frontend-design around three pillars (interaction and workflow shape, psychological and communicative aesthetics, and system/data-shape architecture). Use when designing, shaping, building, redesigning, refining, or systematizing any web, desktop, or native iOS/Android interface. Combines visual exploration (Design Studio MCP + AI image generation), anti-slop craft, thorough browser verification, and Apple-style dimensional drawing blueprints.
 license: MIT
 ---
 
