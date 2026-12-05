@@ -17,10 +17,10 @@ svg{display:block;width:100%;min-width:1100px;height:auto}
 .tb>div{border-right:.8px solid var(--ink);border-bottom:.8px solid var(--ink);padding:10px 14px;min-width:0}
 .tb>div:nth-child(4),.tb>div:nth-child(7){border-right:0}
 .tb .big{grid-row:span 2;display:flex;flex-direction:column;justify-content:space-between;gap:12px}
-.tb .lbl{text-transform:uppercase;letter-spacing:.06em;font-size:9.5px;color:var(--ink2);font-weight:400}
+.tb .lbl{text-transform:uppercase;letter-spacing:.06em;font-size:11px;color:var(--ink2);font-weight:400}
 .tb h1{font-weight:400;letter-spacing:.1em;font-size:clamp(28px,4vw,44px);line-height:1;margin:4px 0 0;text-transform:uppercase}
 .tb .v{font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink);margin-top:2px;font-variant-numeric:tabular-nums}
-.tb .big .v{font-size:11px;color:var(--ink2);line-height:1.6}
+.tb .big .v{font-size:12px;text-transform:none;letter-spacing:.01em;color:var(--ink2);line-height:1.55}
 .tb .notes{grid-column:1/-1;border-right:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:6px 24px;font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink);line-height:1.9}
 .tb .notes ol{margin:4px 0 0;padding-left:20px}
 .tb .nh{font-weight:700;font-size:13px;letter-spacing:.06em}
@@ -79,13 +79,13 @@ svg{display:block;width:100%;min-width:1100px;height:auto}
     <div><div class="lbl">Source</div><div class="v">Compiled UI spec</div></div>
     <div class="notes">
       <div><span class="nh">NOTES:<span>(UNLESS OTHERWISE SPECIFIED)</span></span><ol>
-        <li>Do not scale from screen. Read the variable tables and palette legend.</li>
-        <li>All dimensions in CSS px at 1×. Padding measured inside border B.</li>
-        <li>Slots are structural placeholders; copy and branding are excluded.</li></ol></div>
+        <li>Do not scale from screen. Read the tables and palette legend.</li>
+        <li>Dimensions in CSS px at 1×. Padding measured inside border B.</li>
+        <li>Slots are structural placeholders; copy and branding excluded.</li></ol></div>
       <div><span class="nh" aria-hidden="true">&nbsp;</span><ol start="4">
-        <li>Every dimension and flat color is a variable code (S1, H1, R2, C1…). Derived values show formulas.</li>
-        <li>HUG = content-sized · FLEX = remaining space (min-width 0) · FILL = parent width.</li>
-        <li>Flat colors map strictly to the Color Palette Legend (C# roles + intended scheme); unknowns are [TBD].</li></ol></div>
+        <li>Dimensions and flat colors use codes (S1, R2, C1…); derived = formula.</li>
+        <li>HUG = content-sized · FLEX = remaining (min-w 0) · FILL = parent w.</li>
+        <li>Flat colors map to the Palette Legend (C# + scheme); unknowns = [TBD].</li></ol></div>
     </div>
     <div class="figs">
       <div><div class="lbl">W · width</div><div class="v">[TBD]</div></div>
