@@ -34,10 +34,17 @@ done
 (( count == 6 )) || fail "expected 6 skills, found $count"
 echo "ok ($count skills)"
 
-echo "== 2. Claude symlink & plugin manifest validity"
+echo "== 2. Claude symlink, MCP & package manifests"
 [[ -L "$repo/.claude/skills" ]] || fail ".claude/skills must be a symlink"
 [[ $(readlink "$repo/.claude/skills") == "../.agents/skills" ]] || fail ".claude/skills symlink target mismatch"
-node -e "JSON.parse(require('fs').readFileSync('$repo/.claude/settings.json','utf8')); JSON.parse(require('fs').readFileSync('$repo/.claude-plugin/plugin.json','utf8')); JSON.parse(require('fs').readFileSync('$repo/.claude-plugin/marketplace.json','utf8'));"
+node -e "
+  const fs = require('fs');
+  for (const f of ['.claude/settings.json', '.claude-plugin/plugin.json', '.claude-plugin/marketplace.json', '.mcp.json', 'package.json']) {
+    JSON.parse(fs.readFileSync('$repo/' + f, 'utf8'));
+  }
+  const pkg = JSON.parse(fs.readFileSync('$repo/package.json', 'utf8'));
+  if (!fs.existsSync('$repo/' + pkg.bin['design-studio-mcp'])) process.exit(1);
+"
 echo "ok"
 
 echo "== 3. design-setup (check_tools.sh)"

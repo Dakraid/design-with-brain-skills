@@ -1,0 +1,24 @@
+{
+  "name": "design-with-brain-skills",
+  "version": "1.0.0",
+  "description": "Principled UI/UX Agent Skills suite with bundled zero-dependency Design Studio MCP server.",
+  "license": "MIT",
+  "type": "module",
+  "author": "Dakraid",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Dakraid/design-with-brain-skills.git"
+  },
+  "homepage": "https://github.com/Dakraid/design-with-brain-skills#readme",
+  "engines": {
+    "node": ">=18"
+  },
+  "bin": {
+    "design-studio-mcp": ".agents/skills/design-studio/mcp/server/mcp.mjs"
+  },
+  "scripts": {
+    "test": "bash tests/selftest.sh",
+    "test:mcp": "node --test .agents/skills/design-studio/mcp/test/studio.test.mjs",
+    "mcp": "node .agents/skills/design-studio/mcp/server/mcp.mjs"
+  }
+}

@@ -2,6 +2,9 @@
   "name": "design-with-brain",
   "version": "1.0.0",
   "description": "Principled UI/UX design suite (interaction shape, visual psychology, data-shape architecture), interactive Design Studio MCP, Apple-style dimensional blueprints, unanchored critique, and desktop/mobile visual verification.",
+  "author": { "name": "Dakraid" },
+  "homepage": "https://github.com/Dakraid/design-with-brain-skills",
+  "repository": "https://github.com/Dakraid/design-with-brain-skills",
   "license": "MIT",
   "skills": "./.agents/skills",
   "mcpServers": {

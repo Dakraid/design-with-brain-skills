@@ -32,6 +32,8 @@ Works with any coding agent that supports the open Agent Skills specification (`
 .claude/skills -> ../.agents/skills   (Claude Code)
 .claude/settings.json             allows check_tools.sh, verify_ui.mjs, wiring_guard.mjs, render-motion.mjs
 .claude-plugin/                   Claude Code plugin & marketplace manifests (auto-wires Design Studio MCP)
+.mcp.json                         project-level Design Studio MCP config
+package.json                      exposes `design-studio-mcp` bin (`npx -y github:Dakraid/design-with-brain-skills`)
 .codex/config.toml                approval_policy = on-request, sandbox_mode = workspace-write
 artifacts/                        template dirs: blueprints/, mocks/, critiques/, verify/
 tests/selftest.sh                 automated smoke tests for frontmatter, scripts, MCP server, wiring guard & blueprints
@@ -47,21 +49,21 @@ Every `SKILL.md` follows the open Agent Skills specification (`name` equals its 
 Run inside your target project (add `-g` to install globally for all projects):
 
 ```bash
-npx skills add <owner-or-path>/design-with-brain-skills                 # interactive skill & agent picker
-npx skills add <owner-or-path>/design-with-brain-skills --skill '*' -y  # install all six skills
-npx skills add <owner-or-path>/design-with-brain-skills --list          # inspect available skills
+npx skills add Dakraid/design-with-brain-skills                 # interactive skill & agent picker
+npx skills add Dakraid/design-with-brain-skills --skill '*' -y  # install all six skills
+npx skills add Dakraid/design-with-brain-skills --list          # inspect available skills
 ```
 
-A GitHub slug, Git URL, or local checkout path (e.g. `~/Source/design-with-brain-skills`) all work. Because the zero-dependency Design Studio MCP server, verification scripts, and blueprint templates live *inside* `.agents/skills/<name>/`, `npx skills add` installs a completely self-contained suite with all executable bits preserved.
+A fork, any other Git URL, or a local checkout path works in place of `Dakraid/design-with-brain-skills`. Because the zero-dependency Design Studio MCP server, verification scripts, and blueprint templates live *inside* `.agents/skills/<name>/`, `npx skills add` installs a completely self-contained suite with all executable bits preserved.
 
 ### Claude Code Plugin (Skills + Auto-Wired Design Studio MCP)
 
 ```bash
-claude plugin marketplace add /path/to/design-with-brain-skills
+claude plugin marketplace add Dakraid/design-with-brain-skills
 claude plugin install design-with-brain@design-with-brain
 ```
 
-Or test locally without installing: `claude --plugin-dir /path/to/design-with-brain-skills`.
+Or test locally without installing: `claude --plugin-dir ~/Source/design-with-brain-skills`.
 
 ### Manual Global Install (Symlinks)
 
@@ -76,10 +78,11 @@ done
 
 ## Per-Harness Notes & MCP Wiring
 
-All nine target harnesses read the installed `SKILL.md` directories. To enable the interactive **Design Studio MCP** server (zero npm dependencies, Node ≥ 18), point your harness's MCP config at `<skills-dir>/design-studio/mcp/server/mcp.mjs` (or run the `design-setup` skill to generate exact snippets):
+The zero-dependency **Design Studio MCP** server is bundled directly inside this repository at `.agents/skills/design-studio/mcp/server/mcp.mjs` (Node.js ≥ 18, zero npm packages) and also exposed as a root `bin` (`design-studio-mcp`) via `package.json`. You can wire it either by local installed path (`node <skills-dir>/design-studio/mcp/server/mcp.mjs`) or directly via `npx -y github:Dakraid/design-with-brain-skills` (or run `design-setup` to generate exact snippets):
 
-- **Claude Code:** Reads `.claude/skills/` automatically (or install via `.claude-plugin/`). Add MCP with:
+- **Claude Code:** Reads `.claude/skills/` and `.mcp.json` automatically (or install via `.claude-plugin/`). Add MCP globally with:
   `claude mcp add design-studio -- node <skills-dir>/design-studio/mcp/server/mcp.mjs`
+  (or `claude mcp add design-studio -- npx -y github:Dakraid/design-with-brain-skills`)
 - **Claude Desktop:** Zip any folder under `.agents/skills/` and upload under *Settings → Capabilities → Skills*, and add `design-studio` under `mcpServers` in `claude_desktop_config.json` with `"env": { "STUDIO_WAIT_SECONDS": "45" }`. Pair with Claude Artifacts for inline interactive previews and dimensional drawing sheets.
 - **Google Antigravity:** Discovers `.agents/skills/` automatically (invoke via `/design-with-brain`, `/design-studio`, etc.). Register `design-studio` in your MCP config (`STUDIO_WAIT_SECONDS=45`); pairs cleanly with Antigravity's built-in Chrome DevTools MCP, browser subagent, and image generator.
 - **OpenAI Codex:** Loads `.agents/skills/` automatically (invoke with `$design-with-brain`, `$design-setup`, etc.). `.codex/config.toml` sets `workspace-write`. Add `[mcp_servers.design-studio]` in `~/.codex/config.toml` with `STUDIO_WAIT_SECONDS = "45"`.

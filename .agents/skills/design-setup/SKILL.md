@@ -38,7 +38,7 @@ Inspect `README.md`, `package.json` scripts, Storybook config, `Makefile`, or na
 
 ## 4. Wire Design Studio MCP (and Chrome DevTools MCP)
 
-Design Studio's stdio MCP server lives inside the installed `design-studio` skill at `<skills-root>/design-studio/mcp/server/mcp.mjs` (zero dependencies; Node ≥ 18). Give the user the snippet matching their harness:
+Design Studio's zero-dependency stdio MCP server ships directly inside this repository and inside the installed `design-studio` skill at `<skills-root>/design-studio/mcp/server/mcp.mjs` (Node ≥ 18, zero npm dependencies). You can point any harness at that local path **or** invoke it directly via `npx -y github:Dakraid/design-with-brain-skills`:
 
 - **Claude Code:**
   ```bash

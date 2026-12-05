@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "design-studio": {
+      "command": "node",
+      "args": [".agents/skills/design-studio/mcp/server/mcp.mjs"]
+    }
+  }
+}

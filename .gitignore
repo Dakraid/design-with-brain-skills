@@ -1,5 +1,6 @@
 node_modules/
 .DS_Store
+.impeccable/
 artifacts/verify/*.png
 artifacts/verify/*.json
 *.log
