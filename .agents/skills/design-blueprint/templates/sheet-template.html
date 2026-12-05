@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;600;700&display=swap">
 <style>
-/* Monochrome Apple-style dimensional drawing sheet. Single light theme by design. */
+/* Apple-style dimensional drawing sheet. Supports monochrome or flat palette-assigned color variables (C#). */
 :root{--paper:#ececec;--sheet:#ffffff;--ink:#111;--ink2:#444;--ink3:#7a7a7a;--fill:#f3f3f3;--fill2:#e6e6e6;--f:'Arimo','Helvetica Neue',Helvetica,Arial,sans-serif;color-scheme:light}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f)}
 .wrap{max-width:1760px;margin:0 auto;padding-block:24px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
@@ -28,7 +28,8 @@ svg{display:block;width:100%;min-width:1100px;height:auto}
 .tb .figs{grid-column:1/-1;border-right:0;border-bottom:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px 18px}
 .tb .figs>div{border-left:.8px solid var(--ink);padding-left:14px}
 .tb .figs>div:first-child{border-left:0;padding-left:0}
-.tb .figs .v{font-size:18px;letter-spacing:.06em;text-transform:none;margin-top:4px}
+.tb .figs .v{font-size:18px;letter-spacing:.06em;text-transform:none;margin-top:4px;display:flex;align-items:center;gap:6px}
+.chip-sw{display:inline-block;width:12px;height:12px;border:.8px solid var(--ink);border-radius:2px;flex:none}
 @media (max-width:640px){.tb{grid-template-columns:1fr 1fr}.tb .big{grid-column:1/-1;grid-row:auto}}
 .sheetwrap{margin-bottom:28px}
 .foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink2);padding:10px 2px 0}
@@ -40,6 +41,7 @@ svg{display:block;width:100%;min-width:1100px;height:auto}
 .slot{fill:none;stroke:var(--ink2);stroke-width:.8;stroke-dasharray:4 3}
 .hug{fill:var(--fill2);stroke:var(--ink);stroke-width:1}
 .thin{fill:none;stroke:var(--ink);stroke-width:.8}
+.swatch{stroke:var(--ink);stroke-width:.8}
 .ph{fill:none;stroke:var(--ink3);stroke-width:.8;stroke-dasharray:14 3 3 3}
 .cl{fill:none;stroke:var(--ink3);stroke-width:.7;stroke-dasharray:16 3 2 3}
 .cut{stroke:var(--ink);stroke-width:2}
@@ -67,45 +69,45 @@ svg{display:block;width:100%;min-width:1100px;height:auto}
   <header class="tb">
     <div class="big">
       <div><div class="lbl">UI architecture · dimensional drawing</div><h1>Subject Name</h1></div>
-      <div class="v">Architecture only: slots, spacing, radii, layers, and states. Content and color are out of scope.</div>
+      <div class="v">Architecture and tokenized flat palette: slots, spacing, radii, layers, states, and color variable assignments. Copy is out of scope.</div>
     </div>
     <div><div class="lbl">Dwg no.</div><div class="v">UI-COMP-001</div></div>
     <div><div class="lbl">Rev</div><div class="v">A · YYYY-MM-DD</div></div>
     <div><div class="lbl">Sheets</div><div class="v">1</div></div>
     <div><div class="lbl">Units</div><div class="v">CSS px @ 1×</div></div>
-    <div><div class="lbl">Scale</div><div class="v">1:1 unless noted</div></div>
+    <div><div class="lbl">Scheme</div><div class="v">Light (tokenized)</div></div>
     <div><div class="lbl">Source</div><div class="v">Compiled UI spec</div></div>
     <div class="notes">
       <div><span class="nh">NOTES:<span>(UNLESS OTHERWISE SPECIFIED)</span></span><ol>
-        <li>Do not scale from screen. Read the variable tables.</li>
+        <li>Do not scale from screen. Read the variable tables and palette legend.</li>
         <li>All dimensions in CSS px at 1×. Padding measured inside border B.</li>
         <li>Slots are structural placeholders; copy and branding are excluded.</li></ol></div>
       <div><span class="nh" aria-hidden="true">&nbsp;</span><ol start="4">
-        <li>Every dimension is a variable code (S1, H1, R2…). Derived values show formulas.</li>
+        <li>Every dimension and flat color is a variable code (S1, H1, R2, C1…). Derived values show formulas.</li>
         <li>HUG = content-sized · FLEX = remaining space (min-width 0) · FILL = parent width.</li>
-        <li>Unknown or unconstrained values are marked [TBD]. Grayscale by design.</li></ol></div>
+        <li>Flat colors map strictly to the Color Palette Legend (C# roles + intended scheme); unknowns are [TBD].</li></ol></div>
     </div>
     <div class="figs">
       <div><div class="lbl">W · width</div><div class="v">[TBD]</div></div>
       <div><div class="lbl">S1 · outer-pad</div><div class="v">16</div></div>
-      <div><div class="lbl">S3 · stack-gap</div><div class="v">12</div></div>
-      <div><div class="lbl">H3 · control-h</div><div class="v">36</div></div>
       <div><div class="lbl">R1 · r-outer</div><div class="v">12</div></div>
-      <div><div class="lbl">T1 · touch-min</div><div class="v">44</div></div>
+      <div><div class="lbl">C1 · background</div><div class="v"><span class="chip-sw" style="background:#ffffff"></span>#ffffff</div></div>
+      <div><div class="lbl">C2 · foreground</div><div class="v"><span class="chip-sw" style="background:#18181b"></span>#18181b</div></div>
+      <div><div class="lbl">C3 · accent</div><div class="v"><span class="chip-sw" style="background:#c2410c"></span>#c2410c</div></div>
     </div>
   </header>
   <div class="sheetwrap">
-    <div class="scroll"><svg id="sh1" viewBox="0 0 1700 1060" role="img" aria-label="Dimensional drawing sheet"></svg></div>
+    <div class="scroll"><svg id="sh1" viewBox="0 0 1700 1060" role="img" aria-label="Dimensional drawing sheet with variable dimensions and flat color palette legend"></svg></div>
     <div class="foot"><span>YYYY-MM-DD &nbsp;|&nbsp; UI architecture reference</span><span><b>Subject, architecture</b> &nbsp;|&nbsp; 1</span></div>
   </div>
 </div>
 <script>
-// Inline minimal drawing kit — extend or copy helpers from templates/drawing-kit.js.
+// Inline minimal drawing kit — copy full helpers (dimH, dimV, stateStrip, breakpointStrip, etc.) from templates/drawing-kit.js.
 (function(){
   const NS='http://www.w3.org/2000/svg'; let sv,A,HAT,uid=0;
   const mk=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)if(a[k]!=null)e.setAttribute(k,a[k]);(p||sv).appendChild(e);return e};
   const tx=(x,y,s,c,a,p)=>{const t=mk('text',Object.assign({x,y,class:c||'dt'},a||{}),p);t.textContent=s;return t};
-  const rr=(x,y,w,h,r,c)=>mk('rect',{x,y,width:w,height:h,rx:r||0,class:c});
+  const rr=(x,y,w,h,r,c,p,fill)=>{const e=mk('rect',{x,y,width:w,height:h,rx:r||0,class:c},p);if(fill)e.style.fill=fill;return e};
   const begin=(id)=>{sv=document.getElementById(id);sv.innerHTML='';const n=uid++;const d=mk('defs',{});
     const m=mk('marker',{id:'ar'+n,viewBox:'0 0 10 10',refX:10,refY:5,markerWidth:7,markerHeight:7,orient:'auto-start-reverse',markerUnits:'userSpaceOnUse'},d);
     mk('path',{d:'M0,1.7 L10,5 L0,8.3 z',class:'arrow'},m);
@@ -114,12 +116,43 @@ svg{display:block;width:100%;min-width:1100px;height:auto}
   const nb=(x,y,n)=>{mk('rect',{x:x-6,y:y-6,width:12,height:12,class:'nb'});tx(x,y+3.5,String(n),'nbt',{'text-anchor':'middle'})};
   const notes=(list)=>{const NX=50,NY=58;tx(NX,NY,'NOTES:','nth');tx(NX+62,NY,'(UNLESS OTHERWISE SPECIFIED)','nt');
     list.forEach(([n,t],i)=>{const y=NY+30+i*24;if(n){nb(NX+6,y-4,n);tx(NX+22,y,t,'nt')}else tx(NX,y,t,'nt')})};
+  const colorCallout=(px,py,ex,ey,lbl,sw,dir)=>{const s=dir||(ex>=px?1:-1);mk('circle',{cx:px,cy:py,r:1.8,class:'dot'});
+    mk('polyline',{points:`${px},${py} ${ex},${ey} ${ex+s*10},${ey}`,class:'lead'});
+    const sx=s>0?ex+13:ex-22;rr(sx,ey-4.5,9,9,1.5,'swatch',null,sw);
+    tx(s>0?sx+13:sx-4,ey+3.5,lbl,'dt',{'text-anchor':s>0?'start':'end'})};
   const table=(x,y,ttl,rows)=>{const ws=[40,88,96],rh=17;tx(x,y-8,ttl,'vt');
     [['Code','Variable','Value']].concat(rows).forEach((r,i)=>{let cx=x;r.forEach((c,j)=>{mk('rect',{x:cx,y:y+i*rh,width:ws[j],height:rh,class:'thin'});tx(cx+(j?ws[j]/2:6),y+i*rh+12,c,i?'tc':'th',{'text-anchor':j?'middle':'start'});cx+=ws[j]})});return y+(rows.length+1)*rh+36};
+  const paletteLegend=(x,y,entries,scheme)=>{const ws=[36,82,106],rh=19;tx(x,y-16,'Color palette','vt');tx(x,y-4,'SCHEME: '+(scheme||'LIGHT'),'dts');
+    let cx=x;['Code','Role','Value'].forEach((c,j)=>{mk('rect',{x:cx,y,width:ws[j],height:rh,class:'thin'});tx(cx+(j?ws[j]/2:6),y+13,c,'th',{'text-anchor':j?'middle':'start'});cx+=ws[j]});
+    entries.forEach((e,i)=>{const ry=y+(i+1)*rh;cx=x;
+      mk('rect',{x:cx,y:ry,width:ws[0],height:rh,class:'thin'});tx(cx+6,ry+13,e.code,'tc');cx+=ws[0];
+      mk('rect',{x:cx,y:ry,width:ws[1],height:rh,class:'thin'});tx(cx+6,ry+13,e.role,'tc');cx+=ws[1];
+      mk('rect',{x:cx,y:ry,width:ws[2],height:rh,class:'thin'});rr(cx+5,ry+4.5,10,10,1.5,'swatch',null,e.value);tx(cx+20,ry+13,e.value,'tc')});
+    return y+(entries.length+1)*rh+36};
+
+  const PALETTE=[
+    {code:'C1',role:'background',value:'#ffffff'},
+    {code:'C2',role:'surface',value:'#f4f4f1'},
+    {code:'C3',role:'foreground',value:'#18181b'},
+    {code:'C4',role:'accent',value:'#c2410c'},
+    {code:'C5',role:'border',value:'#d4d4ce'}
+  ];
 
   begin('sh1');
-  notes([[1,'REPLACE THIS TEMPLATE BODY WITH THE MEASURED PLAN, EXPLODED LAYERS, AND DETAILS.']]);
-  table(1426,86,'Spacing',[['S1','outer-pad','16'],['S3','stack-gap','12']]);
+  notes([
+    [1,'REPLACE THIS STARTER PLAN WITH MEASURED GEOMETRY, EXPLODED LAYERS, AND DETAILS.'],
+    [2,'FLAT FILLS MAP DIRECTLY TO PALETTE VARIABLES C1–C5 (EXPANDABLE PER COMPONENT).']
+  ]);
+  // Starter component schematic demonstrating inline color-variable assignment
+  rr(680,280,460,220,12,'obj',null,'#ffffff');
+  rr(696,296,428,120,8,'well',null,'#f4f4f1');
+  rr(992,436,132,40,20,'hug',null,'#c2410c');
+  colorCallout(710,280,650,245,'C1 · BACKGROUND','#ffffff',-1);
+  colorCallout(720,356,650,356,'C2 · SURFACE','#f4f4f1',-1);
+  colorCallout(1124,456,1180,456,'C4 · ACCENT','#c2410c',1);
+
+  let y=paletteLegend(1426,94,PALETTE,'LIGHT');
+  table(1426,y,'Spacing',[['S1','outer-pad','16'],['S3','stack-gap','12']]);
 })();
 </script>
 </body>

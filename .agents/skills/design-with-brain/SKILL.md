@@ -70,7 +70,7 @@ Follow this loop proportionally to scope. A small local refinement skips world i
 - Invoke `design-critique` for fresh-context Finish Review (and Motion Review when animated) or full Dual-Assessment UX critique before shipping. Fix material defects in batches and re-verify once.
 
 ### 7. Compile the Blueprint & System Docs
-- **Compiled Dimensional Blueprint:** invoke `design-blueprint` to document each finished component or surface as an Apple-style monochrome dimensional drawing (`artifacts/blueprints/<slug>-sheet.html`) — variable-coded spacing/radii/heights/envelopes, slot architecture without copy, exploded layer stack, state/breakpoint strips, and variable tables (plus optional ~10 s pen-drawn motion film when requested).
+- **Compiled Dimensional Blueprint:** invoke `design-blueprint` to document each finished component or surface as an Apple-style dimensional drawing (`artifacts/blueprints/<slug>-sheet.html`) — variable-coded spacing/radii/heights/envelopes, optional flat palette colors assigned to component color variables (`C#` + color-scheme legend), slot architecture without copy, exploded layer stack, state/breakpoint strips, and variable tables (plus optional ~10 s pen-drawn motion film when requested).
 - **Post-hoc `DESIGN.md`:** for new worlds or approved system changes, record `DESIGN.md` (and optional `design.json` sidecar) *after* the build from shipped truth per [references/product-and-system.md](references/product-and-system.md). Never canonize craft-floor violations into the design system.
 
 ## Specialized Craft Routing
@@ -86,7 +86,7 @@ When the user asks for a focused refinement, audit, or enhancement, load the mat
 | Native iOS (HIG) & Android (Material 3) design and verification | [references/native-platforms.md](references/native-platforms.md) |
 | `PRODUCT.md`, surface briefs, `DESIGN.md`, Rule-of-3+ extraction | [references/product-and-system.md](references/product-and-system.md) |
 | Visual decks, mockups, interviews, Design Studio MCP | `design-studio` skill |
-| Apple-style monochrome dimensional drawings & motion films | `design-blueprint` skill |
+| Apple-style dimensional drawings (flat palette or monochrome) & motion films | `design-blueprint` skill |
 | Unanchored UX critique, heuristics, personas, finish/motion review | `design-critique` skill |
 | Automated + visual desktop/mobile verification & wiring guard | `design-verify` skill |
 | Tooling check, MCP wiring for all harnesses, project setup | `design-setup` skill |

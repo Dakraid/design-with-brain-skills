@@ -1,4 +1,5 @@
-// Reusable Apple-style monochrome SVG dimensional drawing kit (MIT License).
+// Reusable Apple-style SVG dimensional drawing kit (MIT License).
+// Supports both crisp monochrome and flat palette-mapped component color variables (C# + legend).
 // Works inline inside a standalone HTML sheet or imported as an ES module.
 export function createDrawingKit(doc = document) {
   const NS = 'http://www.w3.org/2000/svg';
@@ -19,8 +20,10 @@ export function createDrawingKit(doc = document) {
     return t;
   }
 
-  function rr(x, y, w, h, r, cls, parent) {
-    return mk('rect', { x, y, width: w, height: h, rx: r || 0, class: cls }, parent);
+  function rr(x, y, w, h, r, cls, parent, fill) {
+    const el = mk('rect', { x, y, width: w, height: h, rx: r || 0, class: cls }, parent);
+    if (fill) el.style.fill = fill;
+    return el;
   }
 
   function xbox(x, y, w, h, parent) {
@@ -97,6 +100,16 @@ export function createDrawingKit(doc = document) {
     tx(ex + s * 14, ey + 4, label, cls || 'dt', { 'text-anchor': s > 0 ? 'start' : 'end' });
   }
 
+  // Color variable pointer: dot + leader + flat color swatch chip + variable label (e.g. "C3 · ACCENT").
+  function colorCallout(px, py, ex, ey, label, swatchColor, dir, cls) {
+    const s = dir || (ex >= px ? 1 : -1);
+    mk('circle', { cx: px, cy: py, r: 1.8, class: 'dot' });
+    mk('polyline', { points: `${px},${py} ${ex},${ey} ${ex + s * 10},${ey}`, class: 'lead' });
+    const sx = s > 0 ? ex + 13 : ex - 22;
+    rr(sx, ey - 4.5, 9, 9, 1.5, 'swatch', null, swatchColor);
+    tx(s > 0 ? sx + 13 : sx - 4, ey + 3.5, label, cls || 'dt', { 'text-anchor': s > 0 ? 'start' : 'end' });
+  }
+
   function rad(cx, cy, r, corner, label, len = 22) {
     const sx = corner.includes('l') ? -1 : 1;
     const sy = corner.includes('t') ? -1 : 1;
@@ -112,8 +125,10 @@ export function createDrawingKit(doc = document) {
     tx(x, y + 3.5, String(n), 'nbt', { 'text-anchor': 'middle' });
   }
 
-  function slotLabel(x, y, w, h, label, align) {
-    tx(align === 'l' ? x + 6 : x + w / 2, y + h / 2 + 3.2, label, 'sl', { 'text-anchor': align === 'l' ? 'start' : 'middle' });
+  function slotLabel(x, y, w, h, label, align, textColor) {
+    const el = tx(align === 'l' ? x + 6 : x + w / 2, y + h / 2 + 3.2, label, 'sl', { 'text-anchor': align === 'l' ? 'start' : 'middle' });
+    if (textColor) el.style.fill = textColor;
+    return el;
   }
 
   function title(x, y, heading, subtitle) {
@@ -146,6 +161,50 @@ export function createDrawingKit(doc = document) {
     return y + all.length * rh + 36;
   }
 
+  // Flat-color palette legend with intended color scheme and variable assignments.
+  // entries: [{ code: 'C1', role: 'background', value: '#ffffff', swatch?: '#ffffff', dark?: '#121211' }, ...]
+  function paletteLegend(x, y, entries, opts = {}) {
+    const scheme = opts.scheme || 'LIGHT';
+    const heading = opts.title || 'Color palette';
+    const hasDual = entries.some((e) => e.dark);
+    const ws = opts.widths || (hasDual ? [34, 72, 118] : [36, 82, 106]);
+    const rh = 19;
+    tx(x, y - 16, heading, 'vt');
+    tx(x, y - 4, `SCHEME: ${scheme}`, 'dts');
+
+    const header = ['Code', 'Role', hasDual ? 'Light / Dark' : 'Value'];
+    let cx = x;
+    header.forEach((cell, j) => {
+      mk('rect', { x: cx, y, width: ws[j], height: rh, class: 'thin' });
+      tx(cx + (j ? ws[j] / 2 : 6), y + 13, cell, 'th', { 'text-anchor': j ? 'middle' : 'start' });
+      cx += ws[j];
+    });
+
+    entries.forEach((e, idx) => {
+      const ry = y + (idx + 1) * rh;
+      cx = x;
+      mk('rect', { x: cx, y: ry, width: ws[0], height: rh, class: 'thin' });
+      tx(cx + 6, ry + 13, e.code, 'tc', { 'text-anchor': 'start' });
+      cx += ws[0];
+
+      mk('rect', { x: cx, y: ry, width: ws[1], height: rh, class: 'thin' });
+      tx(cx + 6, ry + 13, e.role, 'tc', { 'text-anchor': 'start' });
+      cx += ws[1];
+
+      mk('rect', { x: cx, y: ry, width: ws[2], height: rh, class: 'thin' });
+      const sw1 = e.swatch || e.value;
+      rr(cx + 5, ry + 4.5, 10, 10, 1.5, 'swatch', null, sw1);
+      if (hasDual && e.dark) {
+        rr(cx + 17, ry + 4.5, 10, 10, 1.5, 'swatch', null, e.dark);
+        tx(cx + 31, ry + 13, `${e.value} / ${e.dark}`, 'tc', { 'text-anchor': 'start' });
+      } else {
+        tx(cx + 20, ry + 13, e.value, 'tc', { 'text-anchor': 'start' });
+      }
+    });
+
+    return y + (entries.length + 1) * rh + 36;
+  }
+
   function detailRef(cx, cy, r, label, lx, ly) {
     mk('circle', { cx, cy, r, class: 'ph' });
     const a = Math.atan2(ly - cy, lx - cx);
@@ -153,7 +212,7 @@ export function createDrawingKit(doc = document) {
     tx(lx + (lx < cx ? -4 : 4), ly + 4, label, 'dts', { 'text-anchor': lx < cx ? 'end' : 'start' });
   }
 
-  // Side-by-side monochrome state progression (DEFAULT -> HOVER -> FOCUS -> ACTIVE -> DISABLED -> ERROR).
+  // Side-by-side interactive state progression (monochrome or flat palette-assigned).
   function stateStrip(x, y, states, opts = {}) {
     const w = opts.width || 110;
     const h = opts.height || 52;
@@ -161,11 +220,15 @@ export function createDrawingKit(doc = document) {
     const r = opts.radius || 8;
     states.forEach((st, i) => {
       const sx = x + i * (w + gap);
-      if (st.focusRing) rr(sx - 4, y - 4, w + 8, h + 8, r + 3, 'env');
-      if (st.hatched) rr(sx, y, w, h, r, 'hs', null).setAttribute('fill', HAT);
-      else rr(sx, y, w, h, r, st.fillClass || 'obj');
+      if (st.focusRing) {
+        const ring = rr(sx - 4, y - 4, w + 8, h + 8, r + 3, 'env');
+        if (typeof st.focusRing === 'string') ring.style.stroke = st.focusRing;
+      }
+      if (st.hatched) rr(sx, y, w, h, r, 'hs').setAttribute('fill', HAT);
+      else rr(sx, y, w, h, r, st.fillClass || 'obj', null, st.fill);
       if (st.innerSlot !== false) rr(sx + 10, y + 14, w - 20, h - 28, 2, 'slot');
-      tx(sx + w / 2, y + h / 2 + 3, st.code || st.name, 'sl', { 'text-anchor': 'middle' });
+      const lbl = tx(sx + w / 2, y + h / 2 + 3, st.code || st.name, 'sl', { 'text-anchor': 'middle' });
+      if (st.textColor) lbl.style.fill = st.textColor;
       tx(sx + w / 2, y + h + 16, st.name, 'dts', { 'text-anchor': 'middle' });
       if (st.note) tx(sx + w / 2, y + h + 28, st.note, 'sl', { 'text-anchor': 'middle' });
       if (i < states.length - 1) {
@@ -192,16 +255,16 @@ export function createDrawingKit(doc = document) {
       const fw = Math.round(f.width * scale);
       const fh = Math.round((f.height || 720) * scale);
       maxH = Math.max(maxH, fh);
-      rr(cx, y, fw, fh, 4, 'obj');
+      rr(cx, y, fw, fh, 4, 'obj', null, f.fill);
       const cols = f.cols || 4;
       const pad = 6;
       const cw = (fw - pad * 2) / cols;
       for (let c = 1; c < cols; c++) {
         mk('line', { x1: cx + pad + c * cw, y1: y + 12, x2: cx + pad + c * cw, y2: y + fh - 6, class: 'cl' });
       }
-      if (f.nav === 'rail') rr(cx + 3, y + 3, 12, fh - 6, 2, 'well');
-      if (f.nav === 'bottom') rr(cx + 3, y + fh - 12, fw - 6, 9, 2, 'well');
-      if (f.nav === 'top') rr(cx + 3, y + 3, fw - 6, 9, 2, 'well');
+      if (f.nav === 'rail') rr(cx + 3, y + 3, 12, fh - 6, 2, 'well', null, f.navFill);
+      if (f.nav === 'bottom') rr(cx + 3, y + fh - 12, fw - 6, 9, 2, 'well', null, f.navFill);
+      if (f.nav === 'top') rr(cx + 3, y + 3, fw - 6, 9, 2, 'well', null, f.navFill);
       tx(cx + fw / 2, y - 6, `${f.code || ''} · ${f.width}`, 'dts', { 'text-anchor': 'middle' });
       tx(cx + fw / 2, y + fh + 14, `${cols} COL`, 'sl', { 'text-anchor': 'middle' });
       if (f.note) tx(cx + fw / 2, y + fh + 25, f.note, 'sl', { 'text-anchor': 'middle' });
@@ -213,8 +276,8 @@ export function createDrawingKit(doc = document) {
   }
 
   return {
-    begin, mk, tx, rr, xbox, dimH, dimV, callout, rad, nb,
-    slotLabel, title, notes, table, detailRef, stateStrip, breakpointStrip,
+    begin, mk, tx, rr, xbox, dimH, dimV, callout, colorCallout, rad, nb,
+    slotLabel, title, notes, table, paletteLegend, detailRef, stateStrip, breakpointStrip,
     get hatch() { return HAT; },
     get arrow() { return A; },
   };

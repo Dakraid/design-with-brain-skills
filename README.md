@@ -1,6 +1,6 @@
 # design-with-brain-skills
 
-Six MIT-licensed Agent Skills for principled UI, UX, and frontend design — evolving the best of Impeccable and Vercel's `frontend-design` around interaction clarity, visual psychology, composable data-shape architecture, interactive visual exploration, rigorous desktop/mobile verification, and Apple-style monochrome dimensional drawings.
+Six MIT-licensed Agent Skills for principled UI, UX, and frontend design — evolving the best of Impeccable and Vercel's `frontend-design` around interaction clarity, visual psychology, composable data-shape architecture, interactive visual exploration, rigorous desktop/mobile verification, and Apple-style dimensional drawings (with flat tokenized color palettes and legends).
 
 Works with any coding agent that supports the open Agent Skills specification (`SKILL.md` directories): **Claude Code**, **Claude Desktop**, **Google Antigravity**, **OpenAI Codex**, **Gemini CLI**, **ZCode**, **Kimi Code**, **OpenCode**, and **Pi (`pi-coding-agent`)**.
 
@@ -9,7 +9,7 @@ Works with any coding agent that supports the open Agent Skills specification (`
 | `design-setup` | Detect UI frameworks/platforms, probe installed tools (`check_tools.sh`), wire Design Studio MCP across harnesses, and guide consent-based installs | Bash |
 | `design-with-brain` | Primary design & engineering skill built on the **Three Pillars**, Visitor Modes (`Persuade / Operate / Read / Experience`), anti-rut visual world derivation, pre-edit anti-slop craft floor, 14 focused refinement playbooks, and native iOS/Android guides | None |
 | `design-studio` | Interactive browser visual decks & structured interviews via bundled zero-dependency MCP server (`present / update / await_response`), combining live HTML prototypes + AI image comps, plus clean fallbacks to Artifacts, Figma, or local HTML decks | Node.js ≥ 18 (zero npm deps) |
-| `design-blueprint` | Compile every designed or implemented UI into an **Apple-style monochrome dimensional drawing** (`1700×1060` HTML/SVG sheet: variable codes, formulas, slot anatomy, exploded layer stack, state/breakpoint strips, tables) and optionally animate it into a ~10 s pen-drawn film | Static: none · Motion MP4: Playwright + `ffmpeg` |
+| `design-blueprint` | Compile every designed or implemented UI into an **Apple-style dimensional drawing** (`1700×1060` HTML/SVG sheet: variable codes, formulas, optional flat palette colors assigned to `C#` variables with color-scheme legend, slot anatomy, exploded layer stack, state/breakpoint strips, tables) and optionally animate it into a ~10 s pen-drawn film | Static: none · Motion MP4: Playwright + `ffmpeg` |
 | `design-critique` | Unanchored Dual-Assessment UX critique (isolated Design Director review + automated evidence), Cognitive Load & Cowan ≤4 audit, mode-renormalized Nielsen's 10 Heuristics, Persona Red-Flag Walkthroughs, and fresh-context Finish & Motion Reviews | None (pairs with `design-verify`) |
 | `design-verify` | Automated + visual verification across desktop (`1440×900`) and mobile (`390×844`) viewports and every interactive state (overflows, clipping, occlusion, layering/z-index, contrast, CLS, hierarchy, touch targets, anti-slop floor) + zero-dep functional wiring regression guard | Chrome DevTools MCP **or** Playwright/Puppeteer; Node ≥ 18 for wiring guard |
 
@@ -116,7 +116,7 @@ It verifies:
 3. All 5 Design Studio MCP stdio + HTTP/SSE + security + dynamic `agentName` tests (`node --test`).
 4. `design-verify/scripts/wiring_guard.mjs` snapshot & dropped-hook detection.
 5. `design-verify/scripts/verify_ui.mjs` CLI syntax/help (and live Chromium smoke test when Playwright/Puppeteer is installed).
-6. `design-blueprint` drawing kit syntax, monochrome color compliance, and headless motion renderer CLI.
+6. `design-blueprint` drawing kit syntax, flat color-palette legend support, and headless motion renderer CLI.
 
 ## License
 

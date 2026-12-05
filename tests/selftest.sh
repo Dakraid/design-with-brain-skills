@@ -90,15 +90,13 @@ node --check "$skills/design-verify/scripts/verify_ui.mjs"
 node "$skills/design-verify/scripts/verify_ui.mjs" --help >/dev/null
 echo "ok"
 
-echo "== 6. design-blueprint (drawing kit syntax, monochrome guard & motion script)"
+echo "== 6. design-blueprint (drawing kit syntax, palette legend & motion script)"
 node --check "$skills/design-blueprint/templates/drawing-kit.js"
 node --check "$skills/design-blueprint/scripts/render-motion.mjs"
 node "$skills/design-blueprint/scripts/render-motion.mjs" --help >/dev/null
-# Verify monochrome palette in sheet template (only grayscale hexes allowed)
-bad_hex=$(grep -oE '#[0-9a-fA-F]{3,6}\b' "$skills/design-blueprint/templates/sheet-template.html" \
-  | tr '[:upper:]' '[:lower:]' | sort -u \
-  | grep -vE '^#(111|444|7a7a7a|d0d0d0|e6e6e6|ececec|f3f3f3|fff|ffffff)$' || true)
-[[ -z $bad_hex ]] || fail "sheet-template.html contains non-monochrome hex: $bad_hex"
+grep -q "paletteLegend" "$skills/design-blueprint/templates/drawing-kit.js" || fail "drawing-kit.js missing paletteLegend helper"
+grep -q "colorCallout" "$skills/design-blueprint/templates/drawing-kit.js" || fail "drawing-kit.js missing colorCallout helper"
+grep -q "paletteLegend" "$skills/design-blueprint/templates/sheet-template.html" || fail "sheet-template.html missing paletteLegend example"
 echo "ok"
 
 echo "ALL OK"
