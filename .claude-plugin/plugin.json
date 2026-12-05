@@ -1,0 +1,14 @@
+{
+  "name": "design-with-brain",
+  "version": "1.0.0",
+  "description": "Principled UI/UX design suite (interaction shape, visual psychology, data-shape architecture), interactive Design Studio MCP, Apple-style dimensional blueprints, unanchored critique, and desktop/mobile visual verification.",
+  "license": "MIT",
+  "skills": "./.agents/skills",
+  "mcpServers": {
+    "design-studio": {
+      "command": "node",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/.agents/skills/design-studio/mcp/server/mcp.mjs"],
+      "timeout": 3700000
+    }
+  }
+}

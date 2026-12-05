@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(.claude/skills/design-setup/scripts/check_tools.sh:*)",
+      "Bash(.agents/skills/design-setup/scripts/check_tools.sh:*)",
+      "Bash(node .claude/skills/design-verify/scripts/verify_ui.mjs:*)",
+      "Bash(node .agents/skills/design-verify/scripts/verify_ui.mjs:*)",
+      "Bash(node .claude/skills/design-verify/scripts/wiring_guard.mjs:*)",
+      "Bash(node .agents/skills/design-verify/scripts/wiring_guard.mjs:*)",
+      "Bash(node .claude/skills/design-blueprint/scripts/render-motion.mjs:*)",
+      "Bash(node .agents/skills/design-blueprint/scripts/render-motion.mjs:*)"
+    ]
+  }
+}

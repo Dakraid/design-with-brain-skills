@@ -1,0 +1,57 @@
+{
+  "title": "Settings page redesign",
+  "description": "Demo spec: context panel, interactive visual deck, and follow-up interview.",
+  "questions": [
+    {
+      "id": "context",
+      "type": "info",
+      "question": "Current usage baseline",
+      "context": "Settings currently lives inside a modal. Usage data from the last 30 days:",
+      "media": [
+        { "type": "table", "table": { "headers": ["Section", "Visits", "Avg time"], "rows": [["Profile", "4,210", "38s"], ["Notifications", "2,980", "51s"], ["Billing", "640", "2m 10s"]], "highlights": [1] } },
+        { "type": "chart", "chart": { "type": "bar", "data": { "labels": ["Profile", "Notifications", "Billing"], "datasets": [{ "label": "Visits", "data": [4210, 2980, 640] }] } }, "caption": "Visits per section" }
+      ]
+    },
+    {
+      "id": "layout",
+      "type": "slide",
+      "question": "Settings interaction shape",
+      "weight": "critical",
+      "context": "Pick the structural workflow. Option 1 is an interactive prototype.",
+      "options": [
+        {
+          "label": "Left rail + instant-save panels",
+          "recommended": true,
+          "description": "One click to any section; scales cleanly past 8 groups",
+          "aside": "Low cognitive flood per screen.\nNeeds drawer/tabs on mobile.",
+          "previewHtml": "<div style='display:grid;grid-template-columns:124px 1fr;min-height:180px;font-family:system-ui,sans-serif'><nav style='background:#18181b;color:#f4f4f5;padding:12px'><div class=t style='cursor:pointer;padding:6px 0;font-weight:600'>Profile</div><div class=t style='cursor:pointer;padding:6px 0;opacity:.75'>Notifications</div><div class=t style='cursor:pointer;padding:6px 0;opacity:.75'>Billing</div></nav><main id=m style='padding:16px'><h2 style='margin:0 0 6px;font-size:20px'>Profile</h2><p style='margin:0;color:#52525b'>Click sections on the left to test the flow.</p></main></div><script>document.querySelectorAll('.t').forEach(t=>t.onclick=()=>{document.querySelectorAll('.t').forEach(x=>x.style.opacity='.75');t.style.opacity='1';document.querySelector('#m h2').textContent=t.textContent})</script>"
+        },
+        {
+          "label": "Single searchable stream",
+          "aside": "Ctrl+F finds everything immediately.\nLong scroll with many sections.",
+          "previewBlocks": [
+            { "type": "mermaid", "content": "graph TD\n  H[Search + jump bar] --> P[Profile]\n  P --> N[Notifications]\n  N --> B[Billing]" },
+            { "type": "code", "lang": "tsx", "code": "<SettingsStream>\n  <Section id=\"profile\" />\n  <Section id=\"notifications\" />\n</SettingsStream>" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "persist",
+      "type": "single",
+      "question": "When do routine changes save?",
+      "options": ["Autosave with Undo toast", "Save button per section", "One global save bar"],
+      "recommended": "Autosave with Undo toast",
+      "conviction": "slight"
+    },
+    {
+      "id": "extras",
+      "type": "multi",
+      "question": "Which extras ship in v1?",
+      "options": ["Search", "Keyboard shortcuts", "Export settings as JSON"],
+      "recommended": ["Search"],
+      "weight": "minor"
+    },
+    { "id": "constraints", "type": "text", "question": "Any binding constraints or off-limits areas?" }
+  ]
+}

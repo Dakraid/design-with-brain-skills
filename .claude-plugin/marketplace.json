@@ -1,0 +1,11 @@
+{
+  "name": "design-with-brain",
+  "owner": { "name": "design-with-brain-skills contributors" },
+  "plugins": [
+    {
+      "name": "design-with-brain",
+      "source": "./",
+      "description": "Six MIT-licensed Agent Skills for principled UI/UX design, interactive Design Studio visual decks (MCP), Apple-style monochrome dimensional drawings, unanchored UX critiques, and automated desktop/mobile verification."
+    }
+  ]
+}

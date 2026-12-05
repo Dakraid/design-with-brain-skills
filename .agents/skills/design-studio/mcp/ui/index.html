@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Design Studio</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/ui/app.css">
+  <link rel="stylesheet" media="(prefers-color-scheme: dark)" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/github-dark.min.css">
+  <link rel="stylesheet" media="(prefers-color-scheme: light)" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/github.min.css">
+  <!-- Rendering libraries are optional: without network the page falls back to plain text. -->
+  <script defer src="https://cdn.jsdelivr.net/npm/marked@15.0.6/marked.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/dompurify@3.2.4/dist/purify.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script defer src="/ui/app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1 id="title">Design Studio</h1>
+      <div id="description" class="md muted"></div>
+    </div>
+    <span id="conn" class="conn" title="Connection to assistant">connecting…</span>
+  </header>
+  <div id="banner" class="banner" hidden></div>
+  <main id="questions"></main>
+  <footer class="bar">
+    <span class="muted keys"><kbd>Ctrl</kbd>+<kbd>Enter</kbd> submit</span>
+    <span id="progress" class="muted"></span>
+    <button id="cancel" type="button">Cancel</button>
+    <button id="submit" type="button" class="primary">Submit</button>
+  </footer>
+</body>
+</html>
